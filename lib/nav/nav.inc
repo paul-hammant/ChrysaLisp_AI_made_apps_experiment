@@ -61,12 +61,14 @@
 	; (nav-route-graph nav from to via) -> path
 	;by the links of the Nav's :graph, the route of least cost, :cost_fn as
 	;graph-route has it, from the node nearest here to the one nearest
-	;there through those nearest the places by the way, its places :step
-	;apart and smoothed :smooth times; just here, if there is none, so it
-	;is there at once and goes on, :next_fn
-	(defq g (get :graph nav) cost_fn (get :cost_fn nav)
-		stops (map (# (graph-nearest g %0)) (cat (list from) via (list to)))
-		nodes (list (first stops)))
+	;there through those nearest the places by the way, of the nodes its
+	;:ok_fn says will do, as graph-nearest has it, all if it has none, one
+	;that can not climb only those of the floor; its places :step
+	;apart and smoothed :smooth times; just here, if there is none, or no
+	;node that will do, so it is there at once and goes on, :next_fn
+	(defq g (get :graph nav) cost_fn (get :cost_fn nav) ok_fn (get :ok_fn nav)
+		stops (map (# (graph-nearest g %0 ok_fn)) (cat (list from) via (list to)))
+		nodes (if (every (const identity) stops) (list (first stops))))
 	(each (lambda (a b)
 			(when nodes
 				(if (defq r (graph-route g a b cost_fn)) (setq nodes (cat nodes (rest r))) (setq nodes :nil))))

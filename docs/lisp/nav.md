@@ -41,6 +41,10 @@ never less than the distance finds the least route.
 
 `(graph-nearest g at [ok_fn])` gives the node nearest a place, of those
 `(ok_fn g node)` allows.
+A Nav routed by `nav-route-graph` asks it of its own `:ok_fn`, for
+the node it starts from, each one by the way and the one it ends at: one
+that can not climb starts from the nearest node of the floor, not the
+nearest. With no node that will do it has no route, and is there at once.
 
 ## Paths
 
@@ -166,7 +170,7 @@ other.
 |---|---|
 | a player | `nav-turn-pointer`, or `nav-aim-pointer` and `nav-up-lean` in a step, its own `:move_fn` for collisions |
 | a fish, a craft | `nav-aim-seek` or a flocking aim of its own, `nav-avoid-field`, `nav-next-wander` |
-| map routing | `nav-route-graph` with a `:cost_fn`, `nav-aim-follow` |
+| map routing | `nav-route-graph` with a `:cost_fn` and an `:ok_fn`, `nav-aim-follow` |
 | a tunnel | `nav-route-graph`, a `:refine_fn` to the middle of the tunnel, heavy damping |
 | a tour guide | `nav-next-tour` and a route between its stops |
 
