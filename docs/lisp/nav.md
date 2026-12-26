@@ -46,6 +46,13 @@ the node it starts from, each one by the way and the one it ends at: one
 that can not climb starts from the nearest node of the floor, not the
 nearest. With no node that will do it has no route, and is there at once.
 
+A route by `nav-route-graph` leaves out its first node if the Nav is on
+the link from it to the second, within `:near` of it, the nearest node
+behind it. Back to that node and out again is a path that comes back along
+itself, and a follower's aim, so far on along its path, is then where it
+stands: led by `nav-aim-follow` alone it stopped there. The last node is
+left out the same way, if the place it goes to is on the link to it.
+
 ## Paths
 
 A path is a list of places, vec3 doubles, one after another.
